@@ -1,0 +1,8 @@
+latihan_ass
+petugas@campuscare.test			petugas
+mahasiswa@campuscare.test		mahasiswa | password
+
+jalur
+admin@sipus.test	password	admin — akses semua + kelola user
+petugas@sipus.test	password	petugas — CRUD buku & peminjaman
+anggota@sipus.test	password	anggota — katalog + pinjaman sendiri

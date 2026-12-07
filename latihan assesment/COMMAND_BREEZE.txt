@@ -1,0 +1,334 @@
+DAFTAR COMMAND LARAVEL BREEZE
+Project : latihan_ass
+Stack   : Laravel 12 + HMVC (nwidart/laravel-modules)
+Shell   : PowerShell (Windows / XAMPP)
+============================================================
+
+CATATAN PENTING
+------------------------------------------------------------
+Project ini saat ini memakai autentikasi kustom (Auth\LoginController
+dan Auth\RegisterController). Jika Breeze diinstal, Breeze akan
+menambahkan/menimpa route, view, dan layout autentikasi.
+Backup dulu file berikut sebelum instal:
+- routes/web.php
+- app/Http/Controllers/Auth/
+- resources/views/auth/
+- resources/views/layouts/
+- resources/views/dashboard.blade.php (jika ada)
+
+============================================================
+A. COMMAND UTAMA INSTALASI BREEZE (BLADE)
+============================================================
+
+1) Masuk ke folder project
+   cd "D:\xampp\htdocs\PABW\latihan assesment\latihan_ass"
+
+2) Tambahkan package Breeze sebagai dev dependency
+   composer require laravel/breeze --dev
+
+3) Install Breeze dengan stack Blade
+   php artisan breeze:install blade
+
+4) Jalankan migrasi tabel autentikasi Breeze
+   php artisan migrate
+
+5) Install dependency frontend
+   npm install
+
+6) Build asset frontend
+   npm run build
+
+7) Buat symlink storage (untuk upload foto)
+   php artisan storage:link
+
+8) Bersihkan cache setelah instalasi
+   php artisan optimize:clear
+
+9) Cek route yang terbentuk
+   php artisan route:list
+
+10) Jalankan server
+    php artisan serve --host=127.0.0.1 --port=8002
+
+============================================================
+B. COMMAND BREEZE UNTUK STACK LAIN (PILIH SALAH SATU)
+============================================================
+
+Blade (default)
+   php artisan breeze:install blade
+
+Blade + dark mode
+   php artisan breeze:install blade --dark
+
+React + TypeScript
+   php artisan breeze:install react --typescript
+
+React + TypeScript + dark mode
+   php artisan breeze:install react --typescript --dark
+
+Vue
+   php artisan breeze:install vue
+
+Vue + TypeScript
+   php artisan breeze:install vue --typescript
+
+API only (tanpa tampilan Blade)
+   php artisan breeze:install api
+
+Testing dengan Pest
+   php artisan breeze:install blade --pest
+
+Testing dengan PHPUnit
+   php artisan breeze:install blade --phpunit
+
+SSR (khusus React/Vue)
+   php artisan breeze:install react --ssr
+
+============================================================
+C. MEMBUAT MODULE HMVC (LENGKAP)
+============================================================
+
+C.1 Install package module (lewati jika sudah terpasang)
+   composer require nwidart/laravel-modules
+   php artisan vendor:publish --provider="Nwidart\Modules\LaravelModulesServiceProvider"
+   php artisan module:setup
+   composer dump-autoload
+
+   Catatan:
+   - Package ini yang menyediakan command "php artisan module:...".
+   - Pastikan composer.json memiliki merge-plugin Modules/*/composer.json.
+   - Module yang dibuat otomatis dicatat di modules_statuses.json.
+
+C.2 Membuat module baru
+   php artisan module:make Fasilitas
+   php artisan module:make Pengaduan
+   php artisan module:make Dashboard
+
+   Bisa juga sekaligus beberapa module:
+   php artisan module:make Fasilitas Pengaduan Dashboard
+
+   Opsi module:make:
+   php artisan module:make Fasilitas --plain
+   php artisan module:make Fasilitas --api
+   php artisan module:make Fasilitas --web
+   php artisan module:make Fasilitas --disabled
+   php artisan module:make Fasilitas --force
+   php artisan module:make Fasilitas --author-name="Nama Anda" --author-email="email@domain.com"
+
+C.3 Membuat file di dalam module
+   Format: php artisan module:make-xxx <NamaFile> <NamaModule>
+
+   php artisan module:make-controller FasilitasController Fasilitas
+   php artisan module:make-model Fasilitas Fasilitas
+   php artisan module:make-request FasilitasRequest Fasilitas
+   php artisan module:make-migration create_fasilitas_table Fasilitas
+   php artisan module:make-seed FasilitasDatabaseSeeder Fasilitas
+   php artisan module:make-middleware RoleMiddleware Fasilitas
+   php artisan module:make-provider FasilitasServiceProvider Fasilitas
+   php artisan module:route-provider Fasilitas
+   php artisan module:make-event-provider EventServiceProvider Fasilitas
+   php artisan module:make-view index Fasilitas
+   php artisan module:make-test FasilitasTest Fasilitas
+
+   Contoh untuk module Pengaduan:
+   php artisan module:make-controller PengaduanController Pengaduan
+   php artisan module:make-model Pengaduan Pengaduan
+   php artisan module:make-request PengaduanRequest Pengaduan
+   php artisan module:make-migration create_pengaduan_table Pengaduan
+   php artisan module:make-seed PengaduanDatabaseSeeder Pengaduan
+
+C.4 Migration dan seeder module
+   php artisan module:migrate Fasilitas
+   php artisan module:migrate
+   php artisan module:migrate-status
+   php artisan module:seed Fasilitas
+   php artisan module:seed
+   php artisan module:migrate-refresh
+   php artisan module:migrate-rollback Fasilitas
+   php artisan module:migrate-reset Fasilitas
+   php artisan module:migrate-fresh
+
+C.5 Aktifkan, nonaktifkan, dan hapus module
+   php artisan module:list
+   php artisan module:enable Fasilitas
+   php artisan module:disable Fasilitas
+   php artisan module:delete Fasilitas
+   php artisan module:use Fasilitas
+   php artisan module:unuse
+
+C.6 Publish asset dan config module
+   php artisan module:publish Fasilitas
+   php artisan module:publish-config Fasilitas
+   php artisan module:publish-migration Fasilitas
+   php artisan module:publish-translation Fasilitas
+   php artisan module:update Fasilitas
+
+C.7 Wajib dijalankan setelah membuat/mengubah module
+   composer dump-autoload
+   php artisan optimize:clear
+   php artisan module:list
+   php artisan route:list --except-vendor
+
+============================================================
+D. COMMAND ARTISAN YANG DIBUTUHKAN SETELAH BREEZE
+============================================================
+
+Migrasi dan data awal
+   php artisan migrate
+   php artisan migrate:fresh
+   php artisan migrate:fresh --seed
+   php artisan db:seed
+   php artisan db:seed --class=UserSeeder
+
+Membuat file pendukung fitur (role, CRUD, validasi)
+   php artisan make:middleware RoleMiddleware
+   php artisan make:request FasilitasRequest
+   php artisan make:request PengaduanRequest
+   php artisan make:controller FasilitasController
+   php artisan make:controller PengaduanController
+   php artisan make:model Fasilitas -m
+   php artisan make:model Pengaduan -m
+   php artisan make:seeder UserSeeder
+   php artisan make:seeder FasilitasSeeder
+   php artisan make:seeder PengaduanSeeder
+
+Membuat modul HMVC (detail lengkap ada di bagian C)
+   php artisan module:make Dashboard
+   php artisan module:make Fasilitas
+   php artisan module:make Pengaduan
+   php artisan module:list
+   php artisan module:enable Fasilitas
+   php artisan module:disable Fasilitas
+
+Cek dan bersihkan cache
+   php artisan about
+   php artisan route:list
+   php artisan route:list --except-vendor
+   php artisan optimize:clear
+   php artisan config:clear
+   php artisan cache:clear
+   php artisan view:clear
+   php artisan route:clear
+   php artisan event:clear
+
+Storage dan key
+   php artisan storage:link
+   php artisan key:generate
+
+============================================================
+E. COMMAND JIKA BREEZE DIGABUNG DENGAN HMVC
+============================================================
+
+1) Setelah membuat/mengubah modul, regenerasi autoload
+   composer dump-autoload
+
+2) Pastikan modul terdaftar
+   php artisan module:list
+
+3) Pastikan route modul termuat
+   php artisan route:list --except-vendor
+
+4) Bersihkan cache
+   php artisan optimize:clear
+
+5) Jalankan ulang server
+   php artisan serve --host=127.0.0.1 --port=8002
+
+============================================================
+F. URUTAN LENGKAP DARI NOL SAMPAI SIAP DEMO
+============================================================
+
+1) Buat project Laravel
+   composer create-project laravel/laravel latihan_ass
+   cd latihan_ass
+
+2) Install Breeze (Blade)
+   composer require laravel/breeze --dev
+   php artisan breeze:install blade
+
+3) Install package module HMVC
+   composer require nwidart/laravel-modules
+   php artisan vendor:publish --provider="Nwidart\Modules\LaravelModulesServiceProvider"
+   php artisan module:setup
+
+4) Buat module
+   php artisan module:make Fasilitas Pengaduan Dashboard
+
+5) Regenerasi autoload
+   composer dump-autoload
+
+6) Migrasi dan data awal
+   php artisan migrate:fresh --seed
+
+7) Frontend Breeze
+   npm install
+   npm run build
+
+8) Storage dan cache
+   php artisan storage:link
+   php artisan optimize:clear
+
+9) Verifikasi
+   php artisan module:list
+   php artisan route:list --except-vendor
+
+10) Jalankan server
+    php artisan serve --host=127.0.0.1 --port=8002
+
+============================================================
+G. COMMAND NON-ARTISAN YANG SERING DIBUTUHKAN
+============================================================
+
+Cek versi PHP dan Composer
+   php -v
+   composer --version
+
+Install ulang dependency PHP
+   composer install
+
+Install ulang dependency frontend
+   npm install
+
+Build asset
+   npm run build
+
+Development asset (hot reload)
+   npm run dev
+
+Buat database MySQL
+   "D:\xampp\mysql\bin\mysql.exe" -u root -e "CREATE DATABASE IF NOT EXISTS latihan_ass CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
+
+Cek isi database
+   "D:\xampp\mysql\bin\mysql.exe" -u root -e "USE latihan_ass; SHOW TABLES;"
+
+============================================================
+H. TROUBLESHOOTING SINGKAT
+============================================================
+
+1) Error "Vite manifest not found"
+   npm install
+   npm run build
+
+2) Error class Breeze tidak ditemukan
+   composer dump-autoload
+
+3) Route Breeze bentrok dengan route kustom
+   php artisan route:list
+   Periksa routes/web.php dan routes/auth.php
+
+4) Setelah install Breeze halaman 404 / dashboard tidak ditemukan
+   Pastikan route dashboard ada, atau ubah redirect di
+   app/Providers/RouteServiceProvider.php / bootstrap/app.php
+
+5) Error npm di Windows
+   hapus folder node_modules dan package-lock.json, lalu:
+   npm install
+   npm run build
+
+6) Perubahan view tidak muncul
+   php artisan view:clear
+   php artisan optimize:clear
+
+============================================================
+SELESAI
+============================================================
